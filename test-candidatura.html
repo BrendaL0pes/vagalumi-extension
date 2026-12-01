@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mock de candidatura — VagaLumi</title>
+    <style>
+      * { box-sizing: border-box; }
+      body { margin: 0; padding: 36px 18px; background: #f3f3f8; color: #202033; font: 15px/1.5 system-ui, sans-serif; }
+      main { max-width: 780px; margin: auto; padding: 32px; border: 1px solid #e2e2eb; border-radius: 16px; background: white; box-shadow: 0 10px 35px #20203312; }
+      h1 { margin: 0; font-size: 1.7rem; }
+      h2 { margin: 30px 0 0; padding-bottom: 9px; border-bottom: 1px solid #e8e8ef; font-size: 1.1rem; }
+      .intro, .hint { color: #66667a; }
+      form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 17px; margin-top: 18px; }
+      .field { display: grid; align-content: start; gap: 6px; }
+      .wide, h2, .form-actions { grid-column: 1 / -1; }
+      label { font-weight: 650; }
+      input, textarea, select { width: 100%; padding: 10px 11px; border: 1px solid #c9c9d5; border-radius: 8px; background: white; color: inherit; font: inherit; }
+      textarea { min-height: 100px; resize: vertical; }
+      button { padding: 10px 14px; border: 0; border-radius: 8px; background: #191936; color: white; font: 650 14px system-ui, sans-serif; cursor: pointer; }
+      button.secondary { background: #ededf3; color: #29293b; }
+      .form-actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 8px; }
+      .hint { margin: 24px 0 0; font-size: 13px; }
+      @media (max-width: 600px) { main { padding: 22px 17px; } form { grid-template-columns: 1fr; } .wide, h2, .form-actions { grid-column: auto; } }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Candidatura — Desenvolvedora Júnior</h1>
+      <p class="intro">Mock local de uma página de candidatura. Use o VagaLumi para preencher com o perfil fictício Marina Costa Almeida.</p>
+
+      <form id="application-form" autocomplete="on">
+        <h2>Dados pessoais</h2>
+        <div class="field"><label for="full_name">Nome completo</label><input id="full_name" name="full_name" autocomplete="name"></div>
+        <div class="field"><label for="email">E-mail</label><input id="email" name="email" type="email" autocomplete="email"></div>
+        <div class="field"><label for="phone">Telefone</label><input id="phone" name="phone" type="tel" autocomplete="tel"></div>
+        <div class="field"><label for="city">Cidade</label><input id="city" name="city"></div>
+        <div class="field"><label for="state">Estado</label><input id="state" name="state"></div>
+        <div class="field"><label for="country">País</label><select id="country" name="country"><option value="">Selecione</option><option>Brasil</option><option>Argentina</option></select></div>
+        <div class="field"><label for="linkedin_url">LinkedIn</label><input id="linkedin_url" name="linkedin_url" type="url"></div>
+        <div class="field"><label for="github_url">GitHub</label><input id="github_url" name="github_url" type="url"></div>
+        <div class="field wide"><label for="portfolio">Portfólio</label><input id="portfolio" name="portfolio" type="url"></div>
+        <div class="field wide"><label for="summary">Resumo profissional</label><textarea id="summary" name="summary"></textarea></div>
+
+        <h2>Formação acadêmica</h2>
+        <div class="field"><label for="institution">Instituição</label><input id="institution" name="institution"></div>
+        <div class="field"><label for="course">Curso</label><input id="course" name="course"></div>
+        <div class="field"><label for="degree">Grau</label><select id="degree" name="degree"><option value="">Selecione</option><option>Bacharelado</option><option>Licenciatura</option></select></div>
+        <div class="field"><label for="education_status">Situação acadêmica</label><input id="education_status" name="education_status"></div>
+        <div class="field"><label for="education_start">Início da formação</label><input id="education_start" name="education_start"></div>
+        <div class="field"><label for="graduation_date">Previsão de conclusão</label><input id="graduation_date" name="graduation_date"></div>
+
+        <h2>Experiência</h2>
+        <div class="field"><label for="job_title">Cargo</label><input id="job_title" name="job_title"></div>
+        <div class="field"><label for="company">Empresa ou projeto</label><input id="company" name="company"></div>
+        <div class="field"><label for="experience_type">Tipo de experiência</label><input id="experience_type" name="experience_type"></div>
+        <div class="field"><label for="experience_period">Período</label><input id="experience_period" name="experience_period"></div>
+        <div class="field wide"><label for="experience">Descreva sua experiência</label><textarea id="experience" name="experience"></textarea></div>
+        <div class="field wide"><label for="skills">Habilidades técnicas</label><textarea id="skills" name="skills"></textarea></div>
+
+        <h2>Experiência adicional</h2>
+        <div class="field"><label for="second_job_title">Cargo da segunda experiência</label><input id="second_job_title" name="second_job_title"></div>
+        <div class="field"><label for="second_company">Empresa da segunda experiência</label><input id="second_company" name="second_company"></div>
+        <div class="field"><label for="second_experience_type">Tipo da segunda experiência</label><input id="second_experience_type" name="second_experience_type"></div>
+        <div class="field"><label for="second_experience_period">Período da segunda experiência</label><input id="second_experience_period" name="second_experience_period"></div>
+        <div class="field wide"><label for="second_description">Descrição da segunda experiência</label><textarea id="second_description" name="second_description"></textarea></div>
+
+        <h2>Preferências</h2>
+        <div class="field"><label for="language_level">Idiomas e nível</label><input id="language_level" name="language_level"></div>
+        <div class="field"><label for="availability">Disponibilidade semanal</label><input id="availability" name="availability"></div>
+        <div class="field"><label for="work_mode">Modelo de trabalho</label><input id="work_mode" name="work_mode"></div>
+        <div class="field"><label for="salary">Pretensão salarial</label><input id="salary" name="salary"></div>
+        <div class="field wide"><label for="contract_type">Tipo de contratação</label><input id="contract_type" name="contract_type"></div>
+
+        <h2>Perguntas da candidatura</h2>
+        <div class="field wide"><label for="motivation">Por que você deseja trabalhar nesta empresa?</label><textarea id="motivation" name="motivation"></textarea></div>
+        <div class="field wide"><label for="project">Descreva um projeto de que você se orgulha</label><textarea id="project" name="project"></textarea></div>
+        <div class="field wide"><label for="strengths">Quais são seus principais pontos fortes?</label><textarea id="strengths" name="strengths"></textarea></div>
+        <div class="field wide"><label for="career_goal">Qual é seu objetivo profissional?</label><textarea id="career_goal" name="career_goal"></textarea></div>
+
+        <div class="field wide" id="dynamic-field-container"></div>
+        <div class="form-actions">
+          <button type="button" id="add-dynamic-field" class="secondary">Adicionar pergunta dinâmica</button>
+          <button type="button" id="do-not-submit">Enviar candidatura (desativado)</button>
+        </div>
+      </form>
+      <p class="hint">Tudo é fictício e fica nesta página local. Os botões não enviam o formulário. Adicione a pergunta dinâmica para conferir a detecção automática do VagaLumi.</p>
+    </main>
+    <script>
+      document.querySelector("#add-dynamic-field").addEventListener("click", () => {
+        const container = document.querySelector("#dynamic-field-container");
+        if (container.firstElementChild) return;
+        const label = document.createElement("label");
+        label.htmlFor = "application_code";
+        label.textContent = "Código interno da candidatura (campo desconhecido)";
+        const input = document.createElement("input");
+        input.id = "application_code";
+        input.name = "application_code";
+        container.append(label, input);
+      });
+      document.querySelector("#do-not-submit").addEventListener("click", () => {
+        window.alert("Mock local: nenhuma candidatura foi enviada.");
+      });
+    </script>
+  </body>
+</html>
