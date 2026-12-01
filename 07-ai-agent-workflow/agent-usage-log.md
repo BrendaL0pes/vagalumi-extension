@@ -1,16 +1,16 @@
-# Registro de uso de agentes de programação — VagaLumi
+# Registro de uso do Codex — VagaLumi
 
-> Este documento acompanha, em paralelo ao workload de desenvolvimento do produto, como o uso de agentes de IA (Claude Code / Claude) foi conduzido no projeto VagaLumi. Objetivo: servir de peça de portfólio sobre orquestração de agentes de IA em engenharia de software — não é o mesmo documento que `workload.md` (esforço de construção do produto).
+> Este documento registra como o Codex foi usado nas tarefas de engenharia de software do VagaLumi. Ele acompanha o processo de colaboração com o agente, em paralelo ao `workload.md`, que mede o esforço de construção do produto.
 >
-> Princípio: registrar apenas o que de fato aconteceu, sem inventar sessões ou resultados — mesmo princípio de não fabricação de evidências do próprio VagaLumi.
+> Princípio: registrar apenas o que de fato aconteceu, sem inventar sessões ou resultados — o mesmo compromisso de não fabricar evidências aplicado ao VagaLumi.
 
 ## Estrutura de referência
 
 ```text
 07-ai-agent-workflow/
-├── agent-usage-log.md        ← este arquivo: registro por sessão/tarefa
-├── prompting-decisions.md    ← decisões sobre como conduzir o agente (ainda não criado)
-├── review-and-corrections.md ← casos de discordância/correção da IA (ainda não criado)
+├── agent-usage-log.md        ← registro por sessão/tarefa
+├── prompting-decisions.md    ← decisões sobre como conduzir o Codex (ainda não criado)
+├── review-and-corrections.md ← casos de discordância/correção do Codex (ainda não criado)
 └── metrics.md                ← números consolidados (ainda não criado)
 ```
 
@@ -19,23 +19,26 @@
 | Campo | Descrição |
 | --- | --- |
 | ID | Identificador da sessão/tarefa |
-| Tarefa | O que foi delegado ao agente |
-| Modo de condução | Autônomo, supervisionado, pair-programming, pergunta pontual |
+| Tarefa | O que foi solicitado ao Codex |
+| Modo de condução | Autônomo, supervisionado, pair-programming ou pergunta pontual |
 | Prompt inicial (resumo) | O que foi pedido |
-| Contribuição do agente | Código gerado, decisão arquitetural, refatoração, debug, planejamento |
-| Intervenção humana | Nenhuma / ajuste leve / correção significativa / rejeitado |
-| Observação | O que isso revelou sobre uso eficaz de agentes |
+| Contribuição do Codex | Código, decisão técnica, refatoração, depuração ou documentação |
+| Intervenção humana | Nenhuma, ajuste leve, correção significativa ou rejeição |
+| Observação | O que a interação revelou sobre o uso do Codex |
 
 ## Log de sessões
 
-| ID | Tarefa | Modo de condução | Prompt inicial (resumo) | Contribuição do agente | Intervenção humana | Observação |
+| ID | Tarefa | Modo de condução | Prompt inicial (resumo) | Contribuição do Codex | Intervenção humana | Observação |
 | --- | --- | --- | --- | --- | --- | --- |
-| AG-001 | Esclarecer escopo de memória entre chats do Project | Pergunta pontual | “Se eu mencionar conversa de outro chat do projeto, vc vai saber?” | Explicação do funcionamento da memória vinculada ao Project | Nenhuma | Decisão de design de uso: confirmar antes de assumir contexto implícito entre chats |
-| AG-002 | Estruturar documentação de workload do VagaLumi pro portfólio | Supervisionado | Trouxe recomendação externa pedindo estrutura de docs, workload.md, ADRs, métricas | Proposta de estrutura de diretórios, templates de tarefa, ADR de exemplo, métricas de portfólio | Nenhuma ainda (proposta aceita, arquivos ainda não criados) | Esforço de planejamento/discovery, não geração de código |
-| AG-003 | Criar estrutura paralela para registrar uso de agentes de programação | Pair-planning | “Quero registrar o workload pra colocar no portfólio de uso de agentes de programação” | Desenho do esquema `07-ai-agent-workflow/` + tabela de log + métricas específicas de colaboração humano-IA | Pediu que o exemplo fosse preenchido com dados reais, não fictícios — correção de rumo | Momento recursivo: o agente documentando seu próprio uso |
+| CDX-001 | Corrigir falha de build causada por import incompatível com WXT | Supervisionado | Compartilhou a mensagem de erro do Vite/Rolldown | Localizou o import não exportado, corrigiu o subpath para `wxt/utils/content-script-ui/shadow-root` e confirmou a build | Nenhuma após a correção | Um erro curto e específico permitiu identificar a incompatibilidade e validar o ajuste com a build |
+| CDX-002 | Criar página local para testar a extensão | Supervisionado | Pediu uma página HTML simples com campos de candidatura | Criou `test-candidatura.html` com campos comuns para detecção | Nenhuma | Um artefato local facilita validar o fluxo sem depender de um site de candidatura externo |
+| CDX-003 | Implementar detecção de campos dinâmicos | Supervisionado | Pediu para ler a documentação e continuar a implementação | Implementou `MutationObserver` com debounce, atualização da lista e preservação das seleções; atualizou a documentação | Nenhuma; a documentação serviu de escopo | O roadmap orientou uma próxima tarefa concreta, sem avançar para backend ou IA fora do MVP |
+| CDX-004 | Criar perfil fictício e formulário de candidatura abrangente | Supervisionado | Forneceu o perfil de Marina Costa Almeida e cenários para testar | Criou o módulo de dados mock, ampliou os tipos e classificadores, montou um formulário local com perguntas abertas e campo dinâmico, e reorganizou a documentação | Nenhuma correção posterior; o perfil e os cenários foram definidos pela pessoa usuária | Dados estruturados e formulário controlado permitem testar preenchimento sem transmitir informações |
+| CDX-005 | Criar e publicar o repositório no GitHub | Supervisionado | Pediu para enviar o projeto ao GitHub e, em seguida, criar um repositório | Inicializou Git, criou o repositório privado `BrendaL0pes/vagalumi-extension`, fez o commit inicial e enviou a branch `main` | A pessoa usuária especificou a criação do repositório | O conector não oferecia criação de repositório; o Codex verificou e usou o GitHub CLI autenticado disponível no ambiente |
+| CDX-006 | Registrar o uso do Codex no projeto | Supervisionado | Forneceu a estrutura do registro de agentes e depois pediu para trocar o escopo para Codex | Criou este arquivo e substituiu as sessões de exemplo por tarefas observadas nesta conversa | Correção de escopo: trocar Claude/Claude Code por Codex | O registro de uso do agente também precisa ser revisado como qualquer outra documentação factual |
 
-## Observação honesta sobre o estado atual
+## Estado atual
 
-Até o momento (01/12/2026), todas as sessões registradas foram de **discovery e planejamento em texto** — nenhuma linha de código foi escrita e nenhum arquivo de código do projeto foi criado ainda. Isso é esperado no início: o uso de agente tende a ser mais consultivo do que gerador nessa fase. A expectativa é que, a partir do backlog inicial (VA-001 em diante), comecem a aparecer sessões “Autônomo”/“Supervisionado” com geração real de código, correção de bugs e revisão de PRs — e as métricas de `metrics.md` (taxa de aceitação de código, tempo economizado, casos de correção de decisões do agente) passam a fazer sentido a partir daí.
+Em 01/12/2026, as sessões listadas incluem trabalho de descoberta e implementação. O Codex contribuiu com correção de build, criação de páginas de teste, atualização de detecção, dados mock, documentação e publicação do repositório. `npm run typecheck` e `npm run build` passaram após as alterações do perfil de teste. Não foram executados testes automatizados.
 
-**Próximo passo:** ao iniciar VA-001 (importar currículo Markdown) com apoio de agente, abrir a primeira entrada real de sessão de código neste log.
+As métricas de `metrics.md` ainda não foram criadas; não há números de tempo economizado ou taxa de aceitação medidos. O próximo passo de produto registrado na documentação é adicionar testes unitários para a classificação e detecção.
